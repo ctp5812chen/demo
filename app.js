@@ -36,6 +36,12 @@ function setMessage(message) {
   resultBody.replaceChildren();
 }
 
+function calcDailyAverage(weeklyUsage) {
+  const value = Number(weeklyUsage);
+  if (!Number.isFinite(value) || value < 0) return '';
+  return Math.ceil(value / 7);
+}
+
 function appendCell(row, label, value) {
   const cell = document.createElement('td');
   cell.dataset.label = label;
@@ -68,8 +74,8 @@ function renderResults() {
     const row = document.createElement('tr');
     appendCell(row, '機號－藥盒', item['藥盒M']);
     appendCell(row, '藥名', item['藥名']);
-    appendCell(row, '代號', item['代號']);
     appendCell(row, '週耗量', item['周耗量']);
+    appendCell(row, '日均耗', calcDailyAverage(item['周耗量']));
     appendCell(row, '負責人', item['負責人']);
     fragment.appendChild(row);
   }
